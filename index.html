@@ -1,0 +1,371 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beyond The Distance ♡</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:#090609;
+  color:#fceaf2;
+  font-family:Georgia,serif;
+  overflow-x:hidden;
+}
+:root{--pink:#f2a9c4;--dark:#160d15}
+section{padding:75px 20px;text-align:center}
+h1,h2{color:var(--pink);margin-bottom:18px}
+p{line-height:1.9;font-size:16px}
+button{
+  background:var(--pink);color:#190c14;border:0;
+  padding:13px 25px;border-radius:30px;
+  font-size:15px;cursor:pointer;margin:10px;
+}
+button:hover{transform:scale(1.05)}
+input{
+  padding:13px;border-radius:25px;border:1px solid var(--pink);
+  background:#241522;color:white;text-align:center;
+  width:85%;max-width:300px;margin:15px;
+}
+.hidden{display:none!important}
+.card{
+  background:linear-gradient(145deg,#21121e,#100b10);
+  border:1px solid #684052;border-radius:22px;
+  padding:25px;margin:18px auto;max-width:650px;
+  box-shadow:0 0 25px #f2a9c422;
+}
+.small{color:#d9a9bd;font-size:13px}
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  background:radial-gradient(circle,#35182b,#090609 70%);
+  padding:25px;
+}
+.hero h1{font-size:clamp(35px,8vw,65px);letter-spacing:3px}
+.hero p{max-width:550px}
+.gallery{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;max-width:1000px;margin:30px auto;
+}
+.photo-card{
+  background:#1c111a;border:1px solid #674052;
+  border-radius:18px;padding:12px;
+}
+.photo-card img{
+  width:100%;height:290px;object-fit:cover;
+  border-radius:13px;
+}
+.photo-card h3{color:var(--pink);margin:13px 0}
+.photo-card p{font-size:14px}
+nav{
+  position:sticky;top:0;background:#100a10ee;
+  padding:12px;z-index:5;display:flex;
+  justify-content:center;flex-wrap:wrap;gap:8px;
+}
+nav a{color:#f2a9c4;text-decoration:none;font-size:13px}
+.heart{
+  position:fixed;bottom:-20px;color:#f2a9c4;
+  animation:float 7s linear infinite;pointer-events:none;
+  z-index:10;
+}
+@keyframes float{
+  to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+#noBtn{background:#51404b;color:white}
+footer{padding:35px;text-align:center;color:#c994aa}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD SCREEN -->
+<div class="hero" id="lock">
+  <h1>BEYOND THE DISTANCE ♡</h1>
+  <p>A little world made only for you.</p>
+  <p class="small">Somewhere between two hearts, a story lives...</p>
+  <input id="password" type="password" placeholder="Enter our little secret">
+  <button onclick="unlock()">Open Our World ♡</button>
+  <p id="error" class="small"></p>
+</div>
+
+<!-- MAIN WEBSITE -->
+<div id="website" class="hidden">
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#memories">Memories</a>
+  <a href="#letter">Letter</a>
+  <a href="#reasons">Reasons</a>
+  <a href="#future">Future</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#surprise">Surprise</a>
+</nav>
+
+<section class="hero" id="home">
+  <p class="small">A STORY WRITTEN IN TWO HEARTS</p>
+  <h1>For Anshalpreet<br>Singh Dhillon ♡</h1>
+  <h2>Mere Kaku layi 🖤</h2>
+  <p>
+    Distance may keep us apart, but it can never change
+    the place you hold in my heart.
+  </p>
+  <p class="small">With love, always ♡</p>
+  <button onclick="document.getElementById('memories').scrollIntoView()">Enter Our Story ↓</button>
+</section>
+
+<!-- MEMORIES -->
+<section id="memories">
+  <h1>Our Memories ♡</h1>
+  <p>Five little glimpses of the person who makes my world special.</p>
+
+  <div class="gallery">
+
+    <div class="photo-card">
+      <img src="file_00000000f0b08211a2cab8f6a319309d.webp" alt="Memory 1">
+      <h3>The Royal Gentleman</h3>
+      <p>Tuhadi personality vich ik alag hi royal grace ae. ♡</p>
+    </div>
+
+    <div class="photo-card">
+      <img src="file_0000000095988211912180957aa84c29.webp" alt="Memory 2">
+      <h3>The Café Charm</h3>
+      <p>Tuhada simple te classy andaaz hi tuhadi pehchaan ae.</p>
+    </div>
+
+    <div class="photo-card">
+      <img src="file_0000000070708211a8f90d6c7f356337.webp" alt="Memory 3">
+      <h3>The Effortless Classic</h3>
+      <p>Tuhade expressions te tuhadi smile, dono hi kamaal ne.</p>
+    </div>
+
+    <div class="photo-card">
+      <img src="file_0000000051e882119bd71f057d3ed14e.webp" alt="Memory 4">
+      <h3>The Unexplainable Charm</h3>
+      <p>Tuhanu vekh ke dil nu ik alag jeha sukoon milda ae.</p>
+    </div>
+
+    <div class="photo-card">
+      <img src="file_0000000026948211b32465843a3b722b.webp" alt="Memory 5">
+      <h3>The Black Elegance</h3>
+      <p>Black outfit, royal aura te tuhadi apni hi class. 🤌🏻</p>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <p>
+      Tuhanu jadon vi vekhdi haan, dil nu ik alag jeha sukoon vi milda ae
+      te ik ajeeb jeha nasha vi chadh janda ae. Pata nahi tuhade vich
+      ki gall ae, par tuhadi ik jhalak hi mere din nu khaas bana dindi ae.
+    </p>
+  </div>
+</section>
+
+<!-- LOVE LETTER -->
+<section id="letter">
+  <h1>A Letter For You 💌</h1>
+  <div class="card" style="text-align:left">
+    <p>My Dear Anshu Ji, ♡</p>
+    <br>
+    <p>
+      Mainu kai vaar samajh nahi aunda ki apni feelings nu words vich
+      kiven explain karaan. Par ik gall main dil ton keh sakdi haan:
+      tusi meri life da bohot hi special hissa ho.
+    </p>
+    <br>
+    <p>
+      Mainu tuhadi har chhoti-vaddi gall bohot pyaari lagdi ae.
+      Tuhadiyan cute jehiyan harkatan, tuhadi muskurahat, tuhade naal
+      hon waliyan gallan te tuhade supne — eh sab mere layi bohot
+      maayne rakhde ne.
+    </p>
+    <br>
+    <p>
+      Mainu tuhanu pyaar naal tang karna, tuhadi care karni te kai
+      vaar tuhanu apne chhote jehe bache wang treat karna bohot
+      changa lagda ae. Jadon tusi childish jehiyan gallan karde ho,
+      cute harkatan karde ho ya kise gall te gussa ho jande ho,
+      mainu tuhadi eh side vi bohot pyaari lagdi ae.
+    </p>
+    <br>
+    <p>
+      Mere bandar, ullu, Anshu Ji, mera bacha — eh saare nicknames
+      sirf mazaak nahi, sade apne chhote jehe world da hissa ne.
+      Main chaundi haan ki tusi mere naal hamesha apne real self wang
+      reh sako, bina kise pressure de.
+    </p>
+    <br>
+    <p>
+      Tuhanu vekh ke mere dil nu sukoon milda ae. Kai vaar sirf
+      tuhade naal gall karna hi mere din nu better bana dinda ae.
+      Main tuhadi khushi, tuhadi peace te tuhade dreams di dil ton
+      kadar kardi haan.
+    </p>
+    <br>
+    <p>
+      Main chaundi haan ki life tuhanu oh saariyan khushiyan deve
+      jinha de tusi haqdar ho. Tusi apne dreams achieve karo,
+      apne aap te proud feel karo te hamesha apni individuality
+      nu sambhal ke rakho.
+    </p>
+    <br>
+    <p>
+      Main vi perfect nahi haan. Mere ton vi galtiyan hundiyan ne,
+      kai vaar main overthink kar laindi haan te kai vaar apni gall
+      sahi tarah samjha nahi paindi. Par main hamesha chaundi haan
+      ki asi ik duje nu patience naal samjhiye, respect kariye te
+      honestly gall kariye.
+    </p>
+    <br>
+    <p>
+      Distance sade vich zaroor ae, par mere layi eh sade connection
+      di value nu ghatt nahi karda. Main umeed kardi haan ki ik din
+      asi apniyan gallan, hasi te chhote-chhote moments nu real life
+      vich vi share karange.
+    </p>
+    <br>
+    <p>
+      Thank you meri life vich hon layi, meri gallan sunan layi,
+      mainu hasaun layi te apne tareeke naal special feel karvaun layi.
+      Tusi mere layi bohot maayne rakhde ho.
+    </p>
+    <br>
+    <p>
+      Hamesha khush raho, apna khayal rakho te apne supne kade
+      na chhaddo.
+    </p>
+    <br>
+    <p>With all my love,</p>
+    <h2>Yours, Bonu ♡</h2>
+  </div>
+</section>
+
+<!-- REASONS -->
+<section id="reasons">
+  <h1>Why You Are Special ♡</h1>
+  <div class="card">
+    <p>01 — Tuhadi royal personality.</p>
+    <p>02 — Tuhada cute te childish side.</p>
+    <p>03 — Tuhade naal hon waliyan endless gallan.</p>
+    <p>04 — Tuhade dreams te tuhadi individuality.</p>
+    <p>05 — Tuhadi smile jo mera din bana dindi ae.</p>
+    <p>06 — Tuhada apna unique andaaz.</p>
+    <p>07 — Simply, because you are YOU. ♡</p>
+  </div>
+</section>
+
+<!-- FUTURE -->
+<section id="future">
+  <h1>A Little Dream Of Us 🌙</h1>
+  <div class="card">
+    <p>
+      Ik din distance sirf sade past di ik story hovegi.
+      Asi ik duje de naal baith ke gallan karange, hasange,
+      chhoti-chhoti memories banavange te life de beautiful
+      moments share karange.
+    </p>
+    <br>
+    <p>
+      No perfect promises, bas ik wish — asi hamesha ik duje
+      nu respect, honesty te understanding naal choose kariye.
+    </p>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <h1>How Well Do You Know Us? 💗</h1>
+  <div class="card">
+    <p id="question">Question 1: What is our little world called?</p>
+    <div id="answers">
+      <button onclick="answer(1)">Our Little World</button>
+      <button onclick="answer(0)">Another World</button>
+    </div>
+    <p id="result"></p>
+  </div>
+</section>
+
+<!-- SURPRISE -->
+<section id="surprise">
+  <h1>One Last Little Surprise 🎁</h1>
+  <div class="card">
+    <p>Oye Anshu Ji! Tusi ithon tak aa hi gaye?</p>
+    <p>Hun ik last button dabao. ♡</p>
+    <button onclick="showSurprise()">Open Your Surprise</button>
+    <div id="surpriseText" class="hidden">
+      <h2>I choose this little story, every day. ♡</h2>
+      <p>
+        You are not just a part of this website.
+        You are the reason this little world exists.
+      </p>
+      <p>Love you, Anshu Ji. 🖤</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Made with love, just for you ♡<br>
+  <span class="small">BEYOND THE DISTANCE — Two Hearts, One Story</span>
+</footer>
+
+</div>
+
+<script>
+function unlock(){
+  const pass=document.getElementById("password").value;
+  if(pass==="JustOurLittleWorld"){
+    document.getElementById("lock").classList.add("hidden");
+    document.getElementById("website").classList.remove("hidden");
+    window.scrollTo(0,0);
+  }else{
+    document.getElementById("error").innerText="Wrong password! Try again, Anshu Ji ♡";
+  }
+}
+
+function showSurprise(){
+  document.getElementById("surpriseText").classList.remove("hidden");
+}
+
+let current=0;
+let score=0;
+const questions=[
+  {q:"What is our little world called?",a:["Our Little World","Another World"],correct:0},
+  {q:"What is your favourite colour?",a:["Blue","Black"],correct:1},
+  {q:"What do I call you?",a:["Anshu Ji","Mr. Stranger"],correct:0},
+  {q:"What makes our story special?",a:["Distance","Our connection"],correct:1}
+];
+
+function answer(choice){
+  if(choice===questions[current].correct)score++;
+  current++;
+  if(current<questions.length){
+    document.getElementById("question").innerText=questions[current].q;
+    document.getElementById("answers").innerHTML=
+      questions[current].a.map((a,i)=>
+      `<button onclick="answer(${i})">${a}</button>`).join("");
+  }else{
+    document.getElementById("question").innerText="Quiz Completed! ♡";
+    document.getElementById("answers").innerHTML="";
+    document.getElementById("result").innerText=
+      "Your score: "+score+"/"+questions.length+" — Thank you for playing!";
+  }
+}
+
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="♥";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(12+Math.random()*20)+"px";
+  heart.style.animationDuration=(5+Math.random()*5)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),10000);
+}
+setInterval(createHeart,800);
+</script>
+
+</body>
+</html>
