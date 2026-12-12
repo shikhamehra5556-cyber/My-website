@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Anshalpreet Singh Dhillon 🖤</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ background:linear-gradient(145deg,#090609,#351326);
+ color:white;
+ font-family:Georgia,serif;
+ display:grid;
+ place-items:center;
+ padding:20px;
+}
+
+.card{
+ max-width:650px;
+ width:100%;
+ background:#1b101a;
+ border:1px solid #a34e70;
+ border-radius:22px;
+ padding:30px;
+ text-align:center;
+ box-shadow:0 15px 50px #0009;
+}
+
+h1{color:#ffabc7}
+h2{color:#ffc5d8}
+p{line-height:1.8}
+
+button{
+ background:#f58caf;
+ color:#260e1b;
+ border:0;
+ border-radius:30px;
+ padding:13px 22px;
+ margin:7px;
+ font-weight:bold;
+ font-size:16px;
+ cursor:pointer;
+}
+
+.answer{
+ display:block;
+ width:100%;
+ background:#392335;
+ color:white;
+ border:1px solid #a45c7b;
+}
+
+.hidden{display:none}
+
+.letter{
+ white-space:pre-line;
+ text-align:left;
+ line-height:1.9;
+ background:#100a10;
+ padding:20px;
+ border-radius:15px;
+}
+
+.small{
+ color:#f3aec5;
+ letter-spacing:2px;
+}
+
+.heart{
+ color:#ff91b9;
+ font-size:30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<section class="card" id="welcome">
+<p class="small">A LITTLE SURPRISE FOR YOU</p>
+<h1>For Anshalpreet Singh Dhillon</h1>
+<h2>Mere Kaku layi 🖤</h2>
+<p>With love, always ♡</p>
+<p>Ik chhota jeha surprise ae tere layi...</p>
+<button onclick="start()">Click kar je surprise vekhna ae 💗</button>
+</section>
+
+<section class="card hidden" id="quiz">
+<p class="small">LET'S SEE HOW WELL YOU KNOW US</p>
+<h1>A Little Love Quiz 🖤</h1>
+<p id="progress"></p>
+<h2 id="question"></h2>
+<div id="answers"></div>
+<p id="message"></p>
+</section>
+
+<section class="card hidden" id="final">
+<p class="small">YOU MADE IT!</p>
+<h1>Yayyy, Kaku! 🖤</h1>
+<p>Lagda ae tu mainu changi tarah jaanda ae. 😭💗</p>
+<p class="heart">♡ ♡ ♡</p>
+<button onclick="showLetter()">Open your letter 💌</button>
+</section>
+
+<section class="card hidden" id="letter">
+<p class="small">A LETTER FOR YOU</p>
+<h1>Dear Kaku 🖤</h1>
+
+<div class="letter">
+My favourite person,
+
+Pata nahi main kiven explain karaan ki tu mere layi kina special ae.
+
+Distance chahe kina vi hove, tu meri life da ik bohot beautiful part ae. Mainu saadiyan chhoti-chhoti gallan, teri teasing, meri reactions te saadi hasi bohot pasand ae.
+
+Mainu sab ton vadh oh gall changi lagdi ae jadon asi apne future bare gall karde haan. I hope ik din saade dreams reality ban jaan.
+
+Main perfect nahi haan, par meri feelings genuine ne. Bas inj hi ik duje nu samajhde, support karde te hassde rehna.
+
+With love, always. ♡
+</div>
+
+<button onclick="showPoem()">One more surprise ✨</button>
+</section>
+
+<section class="card hidden" id="poem">
+<p class="small">SIRF TERE LAYI</p>
+<h1>Ik Chhoti Jehi Shayari 🖤</h1>
+
+<div class="letter">
+Na tu kol ae, na main tere kol haan,
+Fer vi har gall vich tera zikr haan.
+
+Dooriyan ne bas raahan vich faasle paaye,
+Dil ne taan hamesha tere naal rehna chahya ae.
+
+Kade Chipkali, kade Bonu keh ke hasaunda ae,
+Tu hi ae jo mere chehre te smile le aunda ae. ♡
+</div>
+
+<p class="heart">Forever in my favourite memories ♡</p>
+<h2>The End? Never. 🖤</h2>
+<p>With love, always.</p>
+</section>
+
+<script>
+const qs=[
+["Mera favourite colour kehda ae?",["Pink","Black","Blue"],1],
+["Mainu tere naal kehri gall karni sab ton vadh pasand ae?",["Movies","Future together","Cricket"],1],
+["Tu mainu kehde do naam naal bulaunda ae?",["Chipkali te Bonu","Queen te Madam","Golu te Molu"],0],
+["Sanu sab ton vadh hassi kis gall te aundi ae?",["Teri roasting te mere reactions","Homework","Weather"],0]
+];
+
+let n=0;
+
+function hideAll(){
+ document.querySelectorAll(".card").forEach(s=>{
+  s.classList.add("hidden");
+ });
+}
+
+function start(){
+ hideAll();
+ document.getElementById("quiz").classList.remove("hidden");
+ show();
+}
+
+function show(){
+ let q=qs[n];
+ document.getElementById("question").textContent=q[0];
+ document.getElementById("progress").textContent=
+ "Question "+(n+1)+" / 4";
+ document.getElementById("message").textContent="";
+
+ let box=document.getElementById("answers");
+ box.innerHTML="";
+
+ q[1].forEach((a,i)=>{
+  let b=document.createElement("button");
+  b.className="answer";
+  b.textContent=a;
+  b.onclick=()=>check(i);
+  box.appendChild(b);
+ });
+}
+
+function check(i){
+ if(i===qs[n][2]){
+  n++;
+  if(n===4){
+   hideAll();
+   document.getElementById("final").classList.remove("hidden");
+  }else{
+   show();
+  }
+ }else{
+  document.getElementById("message").textContent=
+  "Oho, fer soch zara 😜 Try again!";
+ }
+}
+
+function showLetter(){
+ hideAll();
+ document.getElementById("letter").classList.remove("hidden");
+}
+
+function showPoem(){
+ hideAll();
+ document.getElementById("poem").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
