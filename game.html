@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Desi Battleground</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#172536;color:white;font-family:Arial}
+#game{position:fixed;inset:0}
+.panel{background:#101b2ddd;border:1px solid #ffffff35;border-radius:14px;padding:10px}
+#brand{position:fixed;top:12px;left:10px;color:#ffc857;font-weight:bold;z-index:2}
+#stats{position:fixed;right:10px;top:12px;z-index:2;font-size:12px}
+#menu{position:fixed;top:85px;left:10px;width:145px;z-index:2}
+button{display:block;width:100%;margin:5px 0;padding:10px;border:1px solid #ffffff40;border-radius:9px;background:#26384e;color:white;font-weight:bold}
+button:active{background:#ffc857;color:#172536}
+#actions{position:fixed;right:10px;bottom:15px;width:115px;z-index:2}
+#help{position:fixed;bottom:15px;left:10px;font-size:11px;z-index:2}
+#message{position:fixed;top:75px;left:50%;transform:translateX(-50%);background:#101b2d;padding:10px;border-radius:10px;display:none;z-index:5}
+#joy{position:fixed;bottom:25px;left:18px;width:105px;height:105px;border-radius:50%;background:#ffffff30;border:2px solid #ffffff70;z-index:3;touch-action:none}
+#knob{width:40px;height:40px;background:#ffffffbb;border-radius:50%;position:absolute;left:31px;top:31px}
+@media(min-width:700px){#joy{display:none}}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="brand" class="panel">DESI BATTLEGROUND</div>
+<div id="stats" class="panel">
+💰 ₹<span id="money">2500</span><br>
+📍 <span id="place">Chandigarh</span><br>
+🕒 <span id="time">Morning</span>
+</div>
+
+<div id="menu" class="panel">
+<button onclick="choose('Explore')">🌆 Explore</button>
+<button onclick="choose('Solo Life')">🧍 Solo Life</button>
+<button onclick="choose('Friends')">👥 Friends</button>
+<button onclick="choose('Couple')">💞 Couple</button>
+<button onclick="choose('Battle Arena')">🎯 Battle Arena</button>
+<button onclick="changeTime()">🌙 Day / Night</button>
+<button onclick="changeLook()">👕 Character Style</button>
+</div>
+
+<div id="actions">
+<button onclick="drive()">🚗 Car</button>
+<button onclick="home()">🏡 My Home</button>
+<button onclick="earn()">💼 Work +500</button>
+<button onclick="daily()">✨ Daily Task</button>
+</div>
+
+<div id="joy"><div id="knob"></div></div>
+<div id="help" class="panel">Move: WASD / Arrow keys</div>
+<div id="message"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+const root=document.getElementById("game");
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x91c7e8);
+scene.fog=new THREE.Fog(0x91c7e8,40,150);
+
+const camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,300);
+camera.position.set(8,7,12);
+
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+root.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x66704e,2));
+const sun=new THREE.DirectionalLight(0xffffff,2);
+sun.position.set(-20,40,20);
+scene.add(sun);
+
+function material(color){
+ return new THREE.MeshStandardMaterial({color});
+}
+
+const ground=new THREE.Mesh(
+ new THREE.PlaneGeometry(220,220),
+ material(0x668b58)
+);
+ground.rotation.x=-Math.PI/2;
+scene.add(ground);
+
+const roadMat=material(0x303943);
+
+function road(x,z,w,d){
+ const r=new THREE.Mesh(new THREE.BoxGeometry(w,.12,d),roadMat);
+ r.position.set(x,.06,z);
+ scene.add(r);
+}
+road(0,0,13,190);
+road(0,0,190,12);
+
+function building(x,z,w,h,d,color){
+ const group=new THREE.Group();
+ const b=new THREE.Mesh(
+  new THREE.BoxGeometry(w,h,d),material(color)
+ );
+ b.position.y=h/2;
+ group.add(b);
+
+ const roof=new THREE.Mesh(
+  new THREE.BoxGeometry(w*1.05,.3,d*1.05),
+  material(0x343b47)
+ );
+ roof.position.y=h+.15;
+ group.add(roof);
+
+ for(let y=1.5;y<h-1;y+=2){
+  for(let x1=-w/2+1;x1<w/2-1;x1+=2){
+   const win=new THREE.Mesh(
+    new THREE.BoxGeometry(.8,.8,.08),
+    material(0x8ed0e8)
+   );
+   win.position.set(x1,y,d/2+.05);
+   group.add(win);
+  }
+ }
+ group.position.set(x,0,z);
+ scene.add(group);
+}
+
+const colors=[0xd5c4aa,0xb5c4d4,0xd6a78b,0xc4d0b0];
+for(let i=0;i<24;i++){
+ let side=i%2?1:-1;
+ building(side*(13+Math.random()*8),-80+i*7,8,8+Math.random()*12,7,colors[i%4]);
+}
+
+function tree(x,z){
+ const trunk=new THREE.Mesh(
+  new THREE.CylinderGeometry(.2,.3,2,8),material(0x755039)
+ );
+ trunk.position.set(x,1,z);
+ scene.add(trunk);
+ const leaves=new THREE.Mesh(
+  new THREE.SphereGeometry(1.5,9,8),material(0x34764a)
+ );
+ leaves.position.set(x,3,z);
+ scene.add(leaves);
+}
+for(let i=0;i<45;i++){
+ tree((Math.random()>.5?1:-1)*(14+Math.random()*35),-90+Math.random()*180);
+}
+
+function sign(name,x,z){
+ const canvas=document.createElement("canvas");
+ canvas.width=512;canvas.height=128;
+ const ctx=canvas.getContext("2d");
+ ctx.fillStyle="#142238";
+ ctx.fillRect(0,0,512,128);
+ ctx.fillStyle="#ffc857";
+ ctx.font="bold 42px Arial";
+ ctx.textAlign="center";
+ ctx.fillText(name,256,78);
+ const texture=new THREE.CanvasTexture(canvas);
+ const board=new THREE.Mesh(
+  new THREE.PlaneGeometry(9,2.2),
+  new THREE.MeshBasicMaterial({map:texture})
+ );
+ board.position.set(x,5,z);
+ scene.add(board);
+}
+sign("CHANDIGARH",0,-35);
+sign("PANCHKULA",-22,40);
+sign("BATHINDA",22,75);
+sign("MY HOME",-22,0);
+
+const player=new THREE.Group();
+scene.add(player);
+const shirt=material(0x253e67);
+
+function bodyPart(geo,mat,x,y,z){
+ const p=new THREE.Mesh(geo,mat);
+ p.position.set(x,y,z);
+ player.add(p);
+}
+bodyPart(new THREE.CapsuleGeometry(.45,.85,5,8),shirt,0,1.5,0);
+bodyPart(new THREE.SphereGeometry(.36,16,12),material(0xd9a77f),0,2.55,0);
+bodyPart(new THREE.CylinderGeometry(.15,.17,.8,8),material(0x27303c),-.23,.5,0);
+bodyPart(new THREE.CylinderGeometry(.15,.17,.8,8),material(0x27303c),.23,.5,0);
+
+const car=new THREE.Group();
+scene.add(car);
+const carBody=new THREE.Mesh(
+ new THREE.BoxGeometry(2.4,.8,4),material(0xc53f39)
+);
+carBody.position.y=.8;
+car.add(carBody);
+const cabin=new THREE.Mesh(
+ new THREE.BoxGeometry(1.8,.8,1.8),material(0x8cc6d9)
+);
+cabin.position.set(0,1.4,-.2);
+car.add(cabin);
+car.position.set(5,0,8);
+</script><script>
+let money=2500;
+let night=false;
+let driving=false;
+let taskDone=false;
+let outfit=0;
+
+function show(text){
+ const box=document.getElementById("message");
+ box.textContent=text;
+ box.style.display="block";
+ setTimeout(()=>box.style.display="none",2200);
+}
+
+function choose(mode){
+ show(mode+" selected!");
+ if(mode==="Friends")show("Friends multiplayer coming in future update.");
+ if(mode==="Couple")show("Virtual dates coming in future update.");
+ if(mode==="Battle Arena")show("Battle Arena training preview.");
+}
+
+function changeTime(){
+ night=!night;
+ scene.background=new THREE.Color(night?0x101a36:0x91c7e8);
+ scene.fog.color.copy(scene.background);
+ sun.intensity=night?.35:2;
+ ground.material.color.set(night?0x293c36:0x668b58);
+ document.getElementById("time").textContent=night?"Night":"Morning";
+}
+
+function drive(){
+ driving=!driving;
+ show(driving?"You entered the car!":"You left the car!");
+}
+
+function home(){
+ show("Welcome to your virtual home!");
+}
+
+function earn(){
+ money+=500;
+ updateMoney();
+ show("You earned ₹500 virtual money!");
+}
+
+function daily(){
+ if(!taskDone){
+  taskDone=true;
+  money+=250;
+  updateMoney();
+  show("Daily task completed! +₹250");
+ }else{
+  show("Daily task already completed!");
+ }
+}
+
+function updateMoney(){
+ document.getElementById("money").textContent=money.toLocaleString("en-IN");
+}
+
+function changeLook(){
+ outfit++;
+ shirt.color.set(outfit%2?0x20232b:0x254f9b);
+ show("Character outfit changed!");
+}
+
+const keys={};
+onkeydown=e=>keys[e.key.toLowerCase()]=true;
+onkeyup=e=>keys[e.key.toLowerCase()]=false;
+
+const joystick=document.getElementById("joy");
+const knob=document.getElementById("knob");
+let joyX=0,joyY=0,active=false;
+
+function moveJoy(e){
+ const r=joystick.getBoundingClientRect();
+ let dx=e.clientX-(r.left+r.width/2);
+ let dy=e.clientY-(r.top+r.height/2);
+ const length=Math.hypot(dx,dy);
+ if(length>32){dx=dx/length*32;dy=dy/length*32}
+ knob.style.transform=`translate(${dx}px,${dy}px)`;
+ joyX=dx/32;
+ joyY=dy/32;
+}
+
+joystick.onpointerdown=e=>{
+ active=true;
+ joystick.setPointerCapture(e.pointerId);
+ moveJoy(e);
+};
+joystick.onpointermove=e=>{if(active)moveJoy(e)};
+function stopJoy(){
+ active=false;joyX=0;joyY=0;
+ knob.style.transform="";
+}
+joystick.onpointerup=stopJoy;
+joystick.onpointercancel=stopJoy;
+
+let last=performance.now();
+
+function animate(now){
+ requestAnimationFrame(animate);
+ const dt=Math.min((now-last)/1000,.04);
+ last=now;
+
+ let forward=(keys.w||keys.arrowup?1:0)-
+ (keys.s||keys.arrowdown?1:0)-joyY;
+
+ let side=(keys.d||keys.arrowright?1:0)-
+ (keys.a||keys.arrowleft?1:0)+joyX;
+
+ let length=Math.hypot(forward,side);
+ if(length>1){forward/=length;side/=length}
+
+ const target=driving?car:player;
+ const speed=driving?12:5;
+
+ if(length>.03){
+  target.position.x+=side*speed*dt;
+  target.position.z-=forward*speed*dt;
+  target.rotation.y=Math.atan2(side,forward);
+ }
+
+ target.position.x=THREE.MathUtils.clamp(target.position.x,-90,90);
+ target.position.z=THREE.MathUtils.clamp(target.position.z,-95,95);
+
+ if(driving)player.position.copy(car.position);
+
+ camera.position.lerp(
+  new THREE.Vector3(target.position.x+9,7,target.position.z+12),.08
+ );
+ camera.lookAt(target.position.x,target.position.y+2,target.position.z);
+
+ const z=target.position.z;
+ document.getElementById("place").textContent=
+  z<-20?"Chandigarh":z<45?"Panchkula":"Bathinda";
+
+ renderer.render(scene,camera);
+}
+
+requestAnimationFrame(animate);
+
+onresize=()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+};
+</script>
+</body>
+</html>
